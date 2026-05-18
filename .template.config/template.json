@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Template Maintainers",
+  "classifications": ["Clean Architecture", "Full Stack", ".NET", "Next.js"],
+  "identity": "Company.CleanArchitecture.FullStack",
+  "name": "Clean Architecture Full-Stack Template",
+  "shortName": "cleanarch-fullstack",
+  "sourceName": "Project",
+  "preferNameDirectory": true,
+  "symbols": {
+    "ProjectName": {
+      "type": "parameter",
+      "datatype": "text",
+      "replaces": "Project",
+      "defaultValue": "Project"
+    }
+  }
+}

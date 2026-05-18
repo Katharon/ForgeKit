@@ -1,0 +1,14 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+# Template placeholder lockfile.
+#
+# After creating a real project from this template, run:
+#
+#   corepack enable
+#   pnpm install
+#
+# Then commit the generated pnpm-lock.yaml.

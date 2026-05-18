@@ -1,0 +1,7 @@
+# Replace with real users or teams.
+# Examples:
+#
+# * @your-user
+# /src/backend/ @your-org/backend-team
+# /src/frontend/ @your-org/frontend-team
+# /deploy/ @your-org/platform-team

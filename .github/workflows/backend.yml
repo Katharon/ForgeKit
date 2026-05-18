@@ -1,0 +1,18 @@
+name: backend
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet restore src/backend/Project.slnx
+      - run: dotnet build src/backend/Project.slnx --no-restore
+      - run: dotnet test src/backend/Project.slnx --no-build

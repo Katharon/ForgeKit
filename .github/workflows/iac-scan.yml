@@ -1,0 +1,17 @@
+name: iac-scan
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  checkov:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bridgecrewio/checkov-action@master
+        with:
+          directory: deploy
+          quiet: true
+          soft_fail: true

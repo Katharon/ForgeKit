@@ -1,0 +1,8 @@
+resources:
+  - namespace.yaml
+  - ../../base
+
+namespace: project-production
+
+patches:
+  - path: configmap-patch.yaml

@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "backend:test",
+      "type": "shell",
+      "command": "dotnet test src/backend/Project.slnx",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "frontend:test",
+      "type": "shell",
+      "command": "pnpm --dir src/frontend/web test",
+      "problemMatcher": []
+    },
+    {
+      "label": "validate",
+      "type": "shell",
+      "command": "./scripts/ci/validate.sh",
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

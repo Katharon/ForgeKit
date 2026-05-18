@@ -1,0 +1,13 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: project-staging
+  namespace: flux-system
+spec:
+  interval: 5m
+  path: ./deploy/kubernetes/overlays/staging
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: project
+  targetNamespace: project-staging

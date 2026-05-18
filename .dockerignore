@@ -1,0 +1,11 @@
+.git
+.github
+.vscode
+node_modules
+.next
+TestResults
+tests
+docs
+*.md
+.env
+.env.*

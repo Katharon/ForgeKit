@@ -1,0 +1,11 @@
+# Optional production hardening example.
+# Do not apply blindly: add allow rules for your ingress controller, web/API traffic,
+# observability stack, DNS, and required dependencies.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress

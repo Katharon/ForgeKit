@@ -1,0 +1,50 @@
+environment: Production
+
+image:
+  registry: ghcr.io/example
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+api:
+  enabled: true
+  replicas: 2
+  image: project-api
+  port: 8080
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+worker:
+  enabled: true
+  replicas: 1
+  image: project-worker
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+web:
+  enabled: true
+  replicas: 2
+  image: project-web
+  port: 3000
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+ingress:
+  enabled: false
+  className: nginx
+  host: project.example.com
+  tlsSecretName: project-tls

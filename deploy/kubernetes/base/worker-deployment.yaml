@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: project-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: project-worker
+  template:
+    metadata:
+      labels:
+        app: project-worker
+    spec:
+      serviceAccountName: project-worker
+      containers:
+        - name: worker
+          image: ghcr.io/example/project-worker:0.1.0
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: project-config
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+

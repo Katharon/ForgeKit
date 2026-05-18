@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: project-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: project-web
+  template:
+    metadata:
+      labels:
+        app: project-web
+    spec:
+      serviceAccountName: project-web
+      containers:
+        - name: web
+          image: ghcr.io/example/project-web:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+

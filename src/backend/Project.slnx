@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src" />
+  <Folder Name="/tests" />
+  <Project Path="Project.Domain/Project.Domain.csproj" />
+  <Project Path="Project.Application/Project.Application.csproj" />
+  <Project Path="Project.Infrastructure/Project.Infrastructure.csproj" />
+  <Project Path="Project.Composition/Project.Composition.csproj" />
+  <Project Path="Project.Api/Project.Api.csproj" />
+  <Project Path="Project.Worker/Project.Worker.csproj" />
+  <Project Path="Project.AppHost/Project.AppHost.csproj" />
+  <Project Path="../../tests/backend/Project.Domain.Tests/Project.Domain.Tests.csproj" />
+  <Project Path="../../tests/backend/Project.Application.Tests/Project.Application.Tests.csproj" />
+  <Project Path="../../tests/backend/Project.Infrastructure.Tests/Project.Infrastructure.Tests.csproj" />
+  <Project Path="../../tests/backend/Project.Api.Tests/Project.Api.Tests.csproj" />
+  <Project Path="../../tests/backend/Project.Worker.Tests/Project.Worker.Tests.csproj" />
+  <Project Path="../../tests/backend/Project.Architecture.Tests/Project.Architecture.Tests.csproj" />
+</Solution>

@@ -1,0 +1,25 @@
+version: "3"
+
+tasks:
+  dev:up:
+    cmds:
+      - ./scripts/dev/up.sh
+
+  dev:down:
+    cmds:
+      - ./scripts/dev/down.sh
+
+  backend:test:
+    cmds:
+      - dotnet test src/backend/Project.slnx
+
+  frontend:test:
+    dir: src/frontend/web
+    cmds:
+      - pnpm lint
+      - pnpm typecheck
+      - pnpm test
+
+  validate:
+    cmds:
+      - ./scripts/ci/validate.sh

@@ -1,0 +1,89 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build / publish artifacts
+artifacts/
+publish/
+*.nupkg
+*.snupkg
+
+# Coverage
+coverage/
+coverage.cobertura.xml
+coverage.opencover.xml
+*.coverage
+*.coveragexml
+
+# Logs
+*.log
+logs/
+
+# ASP.NET / local config
+appsettings.Local.json
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+playwright/.cache/
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+!*.env.example
+!*.env.*.example
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / keys / certs
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.csr
+id_rsa
+id_ed25519
+*.kubeconfig
+.kube/
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Helm
+*.tgz
+charts/*.tgz
+
+# Local tool backups
+.config/dotnet-tools.json.bak

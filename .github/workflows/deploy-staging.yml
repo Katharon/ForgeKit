@@ -1,0 +1,13 @@
+name: deploy-staging
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy staging
+        run: ./scripts/deploy/staging/deploy.sh

@@ -1,0 +1,24 @@
+# Optional pedantic profile.
+# Copy selected rules into .editorconfig if your team wants maximum StyleCop-style strictness.
+
+[*.cs]
+
+# Require XML docs on public/internal elements.
+dotnet_diagnostic.SA1600.severity = error
+dotnet_diagnostic.SA1601.severity = error
+dotnet_diagnostic.SA1602.severity = error
+dotnet_diagnostic.SA1604.severity = error
+dotnet_diagnostic.SA1611.severity = error
+dotnet_diagnostic.SA1615.severity = error
+dotnet_diagnostic.SA1618.severity = error
+
+# Require file headers.
+dotnet_diagnostic.SA1633.severity = error
+
+# Force this. prefix.
+dotnet_diagnostic.SA1101.severity = error
+
+# Stricter ordering.
+dotnet_diagnostic.SA1200.severity = error
+dotnet_diagnostic.SA1201.severity = error
+dotnet_diagnostic.SA1210.severity = error

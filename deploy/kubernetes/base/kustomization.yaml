@@ -1,0 +1,11 @@
+resources:
+  - configmap.yaml
+  - serviceaccount.yaml
+  - api-deployment.yaml
+  - api-service.yaml
+  - worker-deployment.yaml
+  - web-deployment.yaml
+  - web-service.yaml
+  - ingress.yaml
+  - pdb.yaml
+  - hpa.yaml

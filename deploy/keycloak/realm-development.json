@@ -1,0 +1,19 @@
+{
+  "realm": "project",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "project-api",
+      "enabled": true,
+      "publicClient": false,
+      "redirectUris": ["http://localhost:3000/*"],
+      "webOrigins": ["http://localhost:3000"]
+    }
+  ],
+  "roles": {
+    "realm": [
+      { "name": "admin" },
+      { "name": "user" }
+    ]
+  }
+}

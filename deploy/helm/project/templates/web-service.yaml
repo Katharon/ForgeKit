@@ -1,0 +1,12 @@
+{{- if .Values.web.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "project.fullname" . }}-web
+spec:
+  selector:
+    app: {{ include "project.fullname" . }}-web
+  ports:
+    - port: 80
+      targetPort: {{ .Values.web.port }}
+{{- end }}

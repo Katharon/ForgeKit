@@ -1,0 +1,13 @@
+name: deploy-production
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-production:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy production
+        run: ./scripts/deploy/production/deploy.sh

@@ -1,0 +1,5 @@
+Project chart installed.
+
+Check resources with:
+
+  kubectl get all -n {{ .Release.Namespace }}
