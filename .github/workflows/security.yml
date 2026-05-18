@@ -40,7 +40,7 @@ jobs:
         if: matrix.language == 'javascript-typescript'
         with:
           node-version: 22
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
       - name: Build C#
@@ -48,4 +48,4 @@ jobs:
         run: |
           dotnet restore src/backend/Project.slnx
           dotnet build src/backend/Project.slnx --no-restore
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
