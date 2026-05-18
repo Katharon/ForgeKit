@@ -8,6 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Deploy production
         run: ./scripts/deploy/production/deploy.sh
