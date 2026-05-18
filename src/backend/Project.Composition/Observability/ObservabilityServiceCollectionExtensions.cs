@@ -12,21 +12,24 @@ internal static class ObservabilityServiceCollectionExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var serviceName = configuration["Observability:ServiceName"] ?? "Project";
-        var otlpEndpoint = configuration["Observability:Otlp:Endpoint"];
+        ArgumentNullException.ThrowIfNull(services);
+        ArgumentNullException.ThrowIfNull(configuration);
 
-        services.AddOpenTelemetry()
-            .ConfigureResource(resource => resource.AddService(serviceName))
+        string serviceName = configuration["Observability:ServiceName"] ?? "Project";
+        string? otlpEndpoint = configuration["Observability:Otlp:Endpoint"];
+
+        _ = services.AddOpenTelemetry()
+            .ConfigureResource(resource => _ = resource.AddService(serviceName))
             .WithTracing(tracing =>
             {
-                tracing
+                _ = tracing
                     .AddAspNetCoreInstrumentation()
                     .AddHttpClientInstrumentation()
                     .AddEntityFrameworkCoreInstrumentation();
 
                 if (!string.IsNullOrWhiteSpace(otlpEndpoint))
                 {
-                    tracing.AddOtlpExporter(options =>
+                    _ = tracing.AddOtlpExporter(options =>
                     {
                         options.Endpoint = new Uri(otlpEndpoint);
                     });
@@ -34,14 +37,14 @@ internal static class ObservabilityServiceCollectionExtensions
             })
             .WithMetrics(metrics =>
             {
-                metrics
+                _ = metrics
                     .AddAspNetCoreInstrumentation()
                     .AddHttpClientInstrumentation()
                     .AddRuntimeInstrumentation();
 
                 if (!string.IsNullOrWhiteSpace(otlpEndpoint))
                 {
-                    metrics.AddOtlpExporter(options =>
+                    _ = metrics.AddOtlpExporter(options =>
                     {
                         options.Endpoint = new Uri(otlpEndpoint);
                     });

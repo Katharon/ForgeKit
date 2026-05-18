@@ -1,24 +1,25 @@
-var builder = DistributedApplication.CreateBuilder(args);
+IDistributedApplicationBuilder builder = DistributedApplication.CreateBuilder(args);
 
-var postgres = builder
+IResourceBuilder<PostgresDatabaseResource> postgres = builder
     .AddPostgres("postgres")
     .WithDataVolume()
     .AddDatabase("projectdb");
 
-var api = builder
+IResourceBuilder<ProjectResource> api = builder
     .AddProject<Projects.Project_Api>("api")
     .WithReference(postgres)
     .WaitFor(postgres);
 
-builder
+_ = builder
     .AddProject<Projects.Project_Worker>("worker")
     .WithReference(postgres)
     .WaitFor(postgres);
 
-builder
+_ = builder
     .AddJavaScriptApp("web", "../../frontend/web", "dev")
     .WithReference(api)
     .WaitFor(api)
     .WithExternalHttpEndpoints();
 
-builder.Build().Run();
+DistributedApplication app = builder.Build();
+await app.RunAsync().ConfigureAwait(false);

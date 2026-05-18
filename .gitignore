@@ -33,6 +33,7 @@ node_modules/
 .next/
 out/
 dist/
+*.tsbuildinfo
 coverage/
 playwright-report/
 test-results/

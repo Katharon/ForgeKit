@@ -1,9 +1,9 @@
 using Project.Composition;
 
-var builder = Host.CreateApplicationBuilder(args);
+HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
 
-builder.Services.AddProjectBackend(builder.Configuration);
+_ = builder.Services.AddProjectBackend(builder.Configuration);
 
-var host = builder.Build();
+IHost host = builder.Build();
 
-await host.RunAsync();
+await host.RunAsync().ConfigureAwait(false);

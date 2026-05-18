@@ -123,3 +123,30 @@ Protect `main`:
 - Require review from Code Owners, once CODEOWNERS is configured
 - Disallow force pushes
 - Disallow deletions
+
+
+## Recommended Ruleset
+
+Create a branch ruleset named `Protect main`:
+
+```text
+Enforcement status: Active
+Target branches: Include default branch
+Restrict deletions: On
+Block force pushes: On
+Require a pull request before merging: On
+Require status checks to pass: On, after workflows are green
+Require code scanning results: Off until CodeQL is green
+Require deployments to succeed: Off until deployment workflows are real
+```
+
+For a solo maintainer, keep production environment `Prevent self-review` off.
+
+## Recommended Merge Settings
+
+```text
+Allow squash merging: On
+Allow merge commits: Off
+Allow rebase merging: Off or optional
+Automatically delete head branches: On
+```

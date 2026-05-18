@@ -4,41 +4,37 @@ using Project.Composition;
 using Project.Composition.Observability;
 using Scalar.AspNetCore;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-builder.Logging.AddProjectOpenTelemetryLogging(builder.Configuration);
+_ = builder.Logging.AddProjectOpenTelemetryLogging(builder.Configuration);
 
-builder.Services.AddProblemDetails();
-builder.Services
+_ = builder.Services.AddProblemDetails();
+_ = builder.Services
     .AddHealthChecks()
     .AddCheck("self-live", () => HealthCheckResult.Healthy(), tags: ["live"])
     .AddCheck("self-ready", () => HealthCheckResult.Healthy(), tags: ["ready"]);
 
-builder.Services.AddOpenApi();
-builder.Services.AddProjectBackend(builder.Configuration);
+_ = builder.Services.AddOpenApi();
+_ = builder.Services.AddProjectBackend(builder.Configuration);
 
-var app = builder.Build();
+WebApplication app = builder.Build();
 
 app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
-    app.MapScalarApiReference();
+    _ = app.MapOpenApi();
+    _ = app.MapScalarApiReference();
 }
 
-app.MapHealthChecks("/health/live", new HealthCheckOptions
+_ = app.MapHealthChecks("/health/live", new HealthCheckOptions
 {
     Predicate = check => check.Tags.Contains("live"),
 });
 
-app.MapHealthChecks("/health/ready", new HealthCheckOptions
+_ = app.MapHealthChecks("/health/ready", new HealthCheckOptions
 {
     Predicate = check => check.Tags.Contains("ready"),
 });
 
-app.Run();
-
-public partial class Program
-{
-}
+await app.RunAsync().ConfigureAwait(false);

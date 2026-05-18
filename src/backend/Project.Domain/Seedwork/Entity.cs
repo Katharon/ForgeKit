@@ -1,12 +1,7 @@
 namespace Project.Domain.Seedwork;
 
-public abstract class Entity<TId>
+public abstract class Entity<TId>(TId id)
     where TId : notnull
 {
-    protected Entity(TId id)
-    {
-        Id = id;
-    }
-
-    public TId Id { get; protected init; }
+    public TId Id { get; protected init; } = id;
 }
