@@ -15,7 +15,7 @@ Required:
 ```text
 .NET SDK 10
 Node.js 22.13+
-Corepack
+Corepack or npm for pnpm bootstrapping
 pnpm 10+
 Docker
 Git
@@ -37,11 +37,11 @@ cosign
 ## First-Time Validation
 
 ```bash
-corepack enable
+corepack enable # optional when Corepack is available
 dotnet tool restore
 dotnet restore src/backend/Project.slnx
-dotnet build src/backend/Project.slnx
-dotnet test src/backend/Project.slnx
+dotnet build src/backend/Project.slnx -maxcpucount:1
+dotnet test src/backend/Project.slnx -maxcpucount:1
 
 cd src/frontend/web
 pnpm install
@@ -55,8 +55,8 @@ pnpm e2e
 
 ```bash
 dotnet restore src/backend/Project.slnx
-dotnet build src/backend/Project.slnx
-dotnet test src/backend/Project.slnx
+dotnet build src/backend/Project.slnx -maxcpucount:1
+dotnet test src/backend/Project.slnx -maxcpucount:1
 dotnet format src/backend/Project.slnx --verify-no-changes
 ```
 
@@ -150,3 +150,21 @@ pnpm install
 git add pnpm-lock.yaml
 git commit -m "Generate frontend lockfile"
 ```
+
+
+## Known SLNX Validation Error
+
+If you see:
+
+```text
+Solution folder path '/src' must start and end with '/'.
+```
+
+then your `src/backend/Project.slnx` still contains invalid folder entries like:
+
+```xml
+<Folder Name="/src" />
+<Folder Name="/tests" />
+```
+
+Fix by removing those folder entries or using valid SLNX folder paths. v10 removes them entirely.

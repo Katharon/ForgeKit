@@ -11,19 +11,22 @@ public static class LoggingBuilderExtensions
         this ILoggingBuilder logging,
         IConfiguration configuration)
     {
-        var serviceName = configuration["Observability:ServiceName"] ?? "Project";
-        var otlpEndpoint = configuration["Observability:Otlp:Endpoint"];
+        ArgumentNullException.ThrowIfNull(logging);
+        ArgumentNullException.ThrowIfNull(configuration);
 
-        logging.AddOpenTelemetry(options =>
+        string serviceName = configuration["Observability:ServiceName"] ?? "Project";
+        string? otlpEndpoint = configuration["Observability:Otlp:Endpoint"];
+
+        _ = logging.AddOpenTelemetry(options =>
         {
             options.IncludeFormattedMessage = true;
             options.IncludeScopes = true;
             options.ParseStateValues = true;
-            options.SetResourceBuilder(ResourceBuilder.CreateDefault().AddService(serviceName));
+            _ = options.SetResourceBuilder(ResourceBuilder.CreateDefault().AddService(serviceName));
 
             if (!string.IsNullOrWhiteSpace(otlpEndpoint))
             {
-                options.AddOtlpExporter(exporterOptions =>
+                _ = options.AddOtlpExporter(exporterOptions =>
                 {
                     exporterOptions.Endpoint = new Uri(otlpEndpoint);
                 });

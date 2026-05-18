@@ -10,5 +10,10 @@
     "frontend:test": "pnpm --dir src/frontend/web test",
     "frontend:e2e": "pnpm --dir src/frontend/web e2e",
     "validate": "pnpm frontend:lint && pnpm frontend:typecheck && pnpm frontend:test"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": "8.5.14"
+    }
   }
 }

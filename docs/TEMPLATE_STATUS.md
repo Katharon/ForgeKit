@@ -76,3 +76,14 @@ v9 fixes known v8 inconsistencies:
 - Kubernetes images no longer use `latest`.
 - GitLab CI uses `rules` instead of legacy `only`.
 - GitHub repository setup is documented.
+
+
+## v10 Validation Fix Notes
+
+v10 fixes the first validation blocker found in a real repository:
+
+- removed invalid SLNX folder entries (`/src`, `/tests`) that were rejected by the .NET SLNX parser;
+- updated local .NET tools (`dotnet-ef` and `reportgenerator`) to current .NET 10-compatible patch versions;
+- updated `postcss` to resolve the initial Dependabot security alert;
+- grouped Dependabot updates to reduce PR noise;
+- kept ESLint major updates for manual review because frontend tooling major versions should not be auto-adopted blindly.
